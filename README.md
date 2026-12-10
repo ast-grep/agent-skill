@@ -197,7 +197,7 @@ agent-skill/
 │       │   ├── SKILL.md           # Skill instructions for Claude
 │       │   └── references/
 │       │       └── rule_reference.md  # ast-grep rule documentation
-│       └── outline/
+│       └── ast-grep-outline/
 │           └── SKILL.md           # Structural codebase map skill
 └── README.md                       # This file
 ```
@@ -208,7 +208,7 @@ agent-skill/
 - **`ast-grep/.claude-plugin/plugin.json`**: Plugin manifest for the ast-grep plugin
 - **`ast-grep/skills/ast-grep/SKILL.md`**: Main skill instructions that Claude uses
 - **`ast-grep/skills/ast-grep/references/`**: Supporting documentation and reference materials
-- **`ast-grep/skills/outline/SKILL.md`**: Cheap structural map of a codebase, for exploring before reading full source
+- **`ast-grep/skills/ast-grep-outline/SKILL.md`**: Cheap structural map of a codebase, for exploring before reading full source
 
 ## Tips for Best Results
 
