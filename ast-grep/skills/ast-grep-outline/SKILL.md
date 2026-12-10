@@ -76,6 +76,19 @@ ast-grep outline $(git diff --name-only HEAD) --items exports
 - `--json=stream` emits one JSON object per file with precise ranges. Use it
   only to pipe or post-process entries; prefer text for navigation.
 
+To filter **members** (which `--match`/`--type` deliberately skip), read
+`--json` and filter with `jq`. Each file entry has `items[]`, and each item
+carries `members[]` with `name`, `symbolType` (e.g. `method`, `property`,
+`field`, `constructor`), `signature`, and `range`:
+
+```shell
+# list every method in a file as Class.method:line
+ast-grep outline <file> --items all --json \
+  | jq -r '.[].items[] | .name as $c | .members[]?
+      | select(.symbolType=="method")
+      | "\($c).\(.name):\(.range.start.line+1)"'
+```
+
 ## Limits
 
 `outline` shows local syntax structure. It does not resolve references, infer
