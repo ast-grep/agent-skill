@@ -194,10 +194,10 @@ ast-grep run --pattern 'function $NAME($$$)' --lang javascript --json .
 
 **Pattern strictness (`--strictness`):**
 - `cst`: match the exact CST, including unnamed nodes/punctuation
-- `smart` (default): ignore unnamed nodes
+- `smart` (default): match all pattern nodes, skipping extra unnamed nodes and comments in target code
 - `ast`: ignore all unnamed nodes
-- `relaxed`: ignore node text, match structure only
-- `signature`: ignore node text and named-node kinds
+- `relaxed`: match named AST nodes and their text, ignoring comments and unnamed nodes
+- `signature`: match named AST node kinds, ignoring text, comments, and unnamed nodes
 - `template`: like `smart` but match text only, ignore node kinds
 
 ### Reading `--json` Output
@@ -258,16 +258,26 @@ ast-grep scan --rule my_rule.yml --json /path/to/project
 
 ### Test Rules (ast-grep test)
 
-Run rule unit tests written as YAML test files (a `rule` plus `valid`/`invalid` snippets):
+Run rule unit tests written as YAML test files with an `id` referencing a separately configured rule, plus `valid`/`invalid` snippets. The rule is loaded from the project's `ruleDirs` in `sgconfig.yml`:
+
+```yaml
+id: my-rule
+valid:
+  - bar(1)
+invalid:
+  - foo(1)
+```
+
+For example, this test file expects `my-rule` to match `foo(1)` and leave `bar(1)` unmatched.
 
 ```bash
 ast-grep test -t tests/                # run all rule tests under tests/
-ast-grep test --skip-snapshot-tests    # only check snippet parses/matches, no snapshot output
+ast-grep test --skip-snapshot-tests    # check match/no-match expectations without comparing snapshots
 ast-grep test -U                       # update changed snapshots
 ast-grep test -f 'my-rule'             # only run test cases whose id matches regex
 ```
 
-Since 0.51.2, `ast-grep test` fails when a rule id has no matching tests or when no tests run. Use `-i` for interactive snapshot review and `--include-off` to also test `severity: off` rules.
+Since 0.51.2, `ast-grep test` fails when a test file's `id` has no matching rule or when no test cases run. Rules without tests do not cause failure if other test cases run and pass. Use `-i` for interactive snapshot review and `--include-off` to also test `severity: off` rules.
 
 ### Project Config & File Traversal
 

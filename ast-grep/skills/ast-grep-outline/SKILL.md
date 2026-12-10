@@ -84,8 +84,8 @@ carries `members[]` with `name`, `symbolType` (e.g. `method`, `property`,
 ```shell
 # list every method in a file as Class.method:line
 ast-grep outline <file> --items all --json \
-  | jq -r '.[].items[] | .name as $c | .members[]? \
-      | select(.symbolType=="method") \
+  | jq -r '.[].items[] | .name as $c | .members[]?
+      | select(.symbolType=="method")
       | "\($c).\(.name):\(.range.start.line+1)"'
 ```
 
